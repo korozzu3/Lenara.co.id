@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenara.id - JASTEB & UNCHECK</title>
+
+<style>
+
+:root{
+--primary:#ff3ea5;
+--secondary:#ff6fc7;
+--accent:#ffa3da;
+--dark:#140812;
+--card:#1f0d1b;
+}
+
+#agreeCheck{
+accent-color:#ff3ea5;
+cursor:pointer;
+transform:scale(1);
+transition:0.2s;
+}
+
+#agreeCheck:checked{
+transform:scale(1.2);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,system-ui;
+}
+
+body{
+background:linear-gradient(135deg,#2b2329,#1f1a21);
+color:white;
+overflow-x:hidden;
+position:relative;
+min-height:100vh;
+}
+
+
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:#050106;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 5%;
+border-bottom:1px solid #3b0d2f;
+background:#050106cc;
+backdrop-filter:blur(10px);
+animation:fadeDown 1s ease;
+}
+
+.logo{
+font-size:20px;
+font-weight:700;
+color:#ff6fc7;
+letter-spacing:1px;
+}
+
+.hero{
+padding:30px 20px;
+text-align:center;
+}
+
+.slider{
+max-width:1100px;
+margin:auto;
+overflow:hidden;
+border-radius:20px;
+position:relative;
+animation:zoomIn 1.2s ease;
+box-shadow:0 0 40px rgba(255,62,165,0.3);
+}
+
+.slides{
+display:flex;
+gap:14px;
+transition:transform .6s ease;
+}
+
+.slide{
+min-width:100%;
+}
+
+.slide img{
+width:100%;
+height:auto;
+object-fit:contain;
+border-radius:20px;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:24px;
+padding:8px 12px;
+cursor:pointer;
+color:white;
+background:rgba(0,0,0,0.4);
+border-radius:50%;
+}
+
+.arrow.left{left:10px;}
+.arrow.right{right:10px;}
+
+.dots{
+text-align:center;
+margin-top:10px;
+}
+
+.dot{
+height:8px;
+width:8px;
+margin:4px;
+background:#4b1f3d;
+display:inline-block;
+border-radius:50%;
+}
+
+.dot.active{
+background:#ff6fc7;
+}
+
+.hero h1{
+font-size:32px;
+margin-top:20px;
+background:linear-gradient(90deg,#ff6fc7,#ff3ea5,#ffa3da);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fadeUp 1.2s ease;
+}
+
+.hero p{
+margin:10px 0 20px;
+color:#e9a8cf;
+font-size:14px;
+animation:fadeUp 1.3s ease;
+}
+
+.btn{
+padding:12px 28px;
+border-radius:40px;
+background:linear-gradient(90deg,#ff3ea5,#ff6fc7);
+text-decoration:none;
+color:white;
+font-weight:600;
+box-shadow:0 0 15px #ff3ea5;
+animation:fadeUp 1.4s ease;
+}
+
+.products{
+padding:40px 5%;
+}
+
+.section-title{
+text-align:center;
+font-size:26px;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.card{
+background:linear-gradient(145deg,#1f0d1b,#050106);
+padding:22px 16px;
+border-radius:18px;
+text-align:center;
+border:1px solid #3b0d2f;
+transition:0.3s;
+display:flex;
+flex-direction:column;
+align-items:center;
+backdrop-filter:blur(12px);
+opacity:0;
+transform:translateY(40px);
+animation:fadeUp 0.8s ease forwards;
+}
+
+.center-card{
+grid-column:1 / span 2;
+max-width:270px;
+margin:auto;
+}
+
+.best-deal{
+position:relative;
+transform:scale(1.05);
+border:1px solid #ff6fc7;
+box-shadow:0 0 25px rgba(255,111,199,0.6);
+}
+
+.badge{
+position:absolute;
+top:-10px;
+left:50%;
+transform:translateX(-50%);
+background:linear-gradient(90deg,#ff6fc7,#ff3ea5);
+color:white;
+font-size:12px;
+font-weight:700;
+padding:5px 12px;
+border-radius:20px;
+box-shadow:0 0 15px #ff6fc7;
+}
+
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.8s;}
+
+.card:hover{
+transform:translateY(-8px) scale(1.05);
+box-shadow:0 0 35px #ff3ea5;
+}
+
+.card img{
+width:95px;
+margin-bottom:14px;
+}
+
+.card-title{
+font-size:16px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.card-desc{
+font-size:13px;
+color:#e9a8cf;
+margin-bottom:14px;
+}
+
+.price{
+font-size:18px;
+color:#ffa3da;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.btn-buy{
+width:100%;
+padding:11px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#ff3ea5,#ff6fc7);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 10px #ff3ea5;
+}
+
+.btn-buy:hover{
+box-shadow:0 0 25px #ff6fc7;
+transform:scale(1.05);
+}
+
+.testimoni{
+padding:40px 5%;
+}
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+align-items:center;
+justify-content:center;
+}
+
+.modal-content{
+  position: relative; /* ⬅️ INI YANG PENTING */
+  background: linear-gradient(135deg,#2a0f23,#3d1233);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 0 25px rgba(255,62,165,0.4);
+  animation: popUp 0.3s ease;
+}
+
+@keyframes popUp{
+  from{transform:scale(0.8);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.close-btn{
+  position:absolute;
+  right:12px;
+  top:8px;
+  font-size:20px;
+  cursor:pointer;
+  color:#ff9ed8;
+  transition:0.3s;
+}
+
+.qr-image{
+width:190px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 0 20px #ff6fc7;
+}
+
+.modal-btn{
+padding:11px 22px;
+border:none;
+background:#ff3ea5;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:35px;
+border-top:1px solid #3b0d2f;
+color:#e9a8cf;
+margin-top:40px;
+font-size:14px;
+}
+
+.shopee-popup{
+position:fixed;
+left:20px;
+bottom:20px;
+background:#1f0d1b;
+border-radius:12px;
+padding:12px 14px;
+display:flex;
+gap:10px;
+align-items:center;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+border:1px solid #3b0d2f;
+font-size:13px;
+animation:slidePopup .5s ease;
+z-index:999;
+max-width:260px;
+}
+
+.popup-icon{
+font-size:18px;
+}
+
+@keyframes slidePopup{
+from{transform:translateX(-30px);opacity:0;}
+to{transform:translateX(0);opacity:1;}
+}
+
+@keyframes fadeUp{
+0%{opacity:0;transform:translateY(40px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+0%{opacity:0;transform:translateY(-30px);}
+100%{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoomIn{
+0%{opacity:0;transform:scale(0.9);}
+100%{opacity:1;transform:scale(1);}
+}
+
+/* ===== FAQ CSS ===== */
+
+.faq-container{
+max-width:850px;
+margin:auto;
+}
+
+.faq-item{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.06);
+border-radius:16px;
+margin-bottom:12px;
+overflow:hidden;
+transition:.35s;
+}
+
+.faq-item:hover{
+box-shadow:0 10px 40px rgba(255,62,165,0.25);
+}
+
+.faq-question{
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+font-weight:600;
+font-size:16px;
+}
+
+.icon{
+width:28px;
+height:28px;
+border-radius:50%;
+background:linear-gradient(135deg,#ff3ea5,#ff6fc7);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+transition:.3s;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+padding:0 20px;
+color:#e9a8cf;
+transition:.4s;
+line-height:1.6;
+}
+
+.faq-item.active .faq-answer{
+max-height:220px;
+padding:0 20px 20px;
+}
+
+.faq-item.active .icon{
+transform:rotate(45deg);
+}
+
+.search{
+max-width:500px;
+margin:20px auto 30px auto;
+}
+
+.search input{
+width:100%;
+padding:14px 18px;
+border-radius:12px;
+border:1px solid #3b0d2f;
+background:#050106;
+color:white;
+outline:none;
+font-size:14px;
+transition:0.3s;
+}
+
+.search input::placeholder{
+color:#9c4b7a;
+}
+
+.search input:focus{
+border-color:#ff3ea5;
+box-shadow:0 0 10px rgba(255,62,165,0.5);
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+margin-top:15px;
+}
+
+.btn-green{
+background:linear-gradient(90deg,#ff3ea5,#ff6fc7);
+box-shadow:0 0 15px #ff3ea5;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#ff8fcf;
+margin-right:6px;
+font-size:14px;
+opacity:0.8;
+}
+
+.discount-price{
+color:#ff6fc7;
+font-weight:700;
+font-size:20px;
+}
+
+.discount-badge{
+position:absolute;
+top:20px;
+right:-10px;
+background:linear-gradient(45deg,#ff2da0,#ff6fc7);
+padding:6px 14px;
+font-size:12px;
+font-weight:700;
+border-radius:10px;
+box-shadow:0 0 15px #ff2da0;
+transform:rotate(10deg);
+animation:diskonPulse 1.2s infinite;
+}
+
+@keyframes diskonPulse{
+
+0%{
+transform:rotate(10deg) scale(1);
+box-shadow:0 0 10px #ff2da0;
+}
+
+50%{
+transform:rotate(10deg) scale(1.1);
+box-shadow:0 0 25px #ff2da0;
+}
+
+100%{
+transform:rotate(10deg) scale(1);
+box-shadow:0 0 10px #ff2da0;
+}
+
+}
+
+.price{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#ff9ed8;
+font-size:16px;
+opacity:0.8;
+}
+
+input[type="checkbox"]{
+  accent-color:#ff3ea5;
+  transform:scale(1.2);
+}
+
+.discount-price{
+color:#ff4db8;
+font-size:28px;
+font-weight:800;
+text-shadow:0 0 10px #ff4db8;
+
+}
+#continueBtn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff3ea5;
+}
+
+.modal-content{
+  width: 90%;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+#userEmail{
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+button{
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<div class="logo">Lenara Chann✨</div>
+</nav>
+
+<section class="hero">
+
+<div class="slider">
+
+<div class="slides" id="slides">
+  
+  <div class="slide">
+<img src="banner3.png">
+</div>
+
+<div class="slide">
+<img src="banner1.png">
+</div>
+
+<div class="slide">
+<img src="banner2.png">
+</div>
+
+<div class="slide">
+<img src="banner3.png">
+</div>
+
+<div class="slide">
+<img src="banner1.png">
+</div>
+
+</div>
+
+<div class="arrow left" onclick="prevSlide()">❮</div>
+<div class="arrow right" onclick="nextSlide()">❯</div>
+
+</div>
+
+<div class="dots">
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<h1>Lenara.ID</h1>
+
+<p>
+Paket Jasteb & Uncheck Premium
+Tempat beli Jasteb & Uncheck No.1 di Indonesia 🇮🇩 – cepat, aman, dan harga termurah!
+</p>
+
+<div class="hero-buttons">
+
+<a href="#products" class="btn">
+Pilih Paket
+</a>
+
+<a href="https://whatsapp.com/channel/0029Vb46XGIJuyA5aCq0bg08"
+target="_blank"
+class="btn btn-green">
+📢 Testimoni Order
+</a>
+
+</div>
+
+<div style="margin-top:35px;color:#ff9ed6;font-weight:600;">
+🔥 34.743 Paket Terjual
+</div>
+
+<div style="margin-top:8px;color:#ffb4e2;font-size:14px;">
+⭐⭐⭐⭐⭐ 4.8/5 dari 4.927 pembeli
+</div>
+
+</section>
+
+<section class="products" id="products">
+
+<h2 class="section-title">Pilih Paket Anda</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="a.png">
+<div class="card-title">PAKET JASTEB/UNCHEK 5K</div>
+<div class="card-desc">KEUNTUNGAN: mendapatkan 25+ akun uncek</div>
+<div class="price">Rp 5.000</div>
+<button class="btn-buy" onclick="openModal('PAKET JASTEB/UNCHEK 5K','5.000')">
+Beli Sekarang
+</button>
+</div>
+
+<div class="card">
+<img src="b.png">
+<div class="card-title">PAKET JASTEB/UNCHEK 10K</div>
+<div class="card-desc">KEUNTUNGAN: mendapatkan 155+ akun uncek</div>
+<div class="price">Rp 10.000</div>
+<button class="btn-buy" onclick="openModal('PAKET JASTEB/UNCHEK 10K','10.000')">
+Beli Sekarang
+</button>
+</div>
+
+<div class="card">
+<img src="c.png">
+<div class="card-title">PAKET JASTEB/UNCHEK 20K</div>
+<div class="card-desc">KEUNTUNGAN: mendapatkan 499+ akun uncek</div>
+<div class="price">Rp 20.000</div>
+<button class="btn-buy" onclick="openModal('PAKET JASTEB/UNCHEK 20K','20.000')">
+Beli Sekarang
+</button>
+</div>
+
+<div class="card">
+<img src="d.png">
+<div class="card-title">PAKET MEMBERSIP MINGUAN VVIP 30K</div>
+<div class="card-desc">KEUNTUNGAN: mendapatkan uncek 24 jam seminggu</div>
+<div class="price">Rp 30.000</div>
+<button class="btn-buy" onclick="openModal('PAKET JASTEB/UNCHEK VVIP 30K','30.000')">
+Beli Sekarang
+</button>
+</div>
+
+<div class="card center-card best-deal">
+
+<div class="badge">🔥 BEST DEAL</div>
+
+<div class="discount-badge">
+DISKON 60%
+</div>
+
+<img src="e.png">
+
+<div class="card-title">
+ADMIN JASTEB/UNCHEK 100K
+</div>
+
+<div class="card-desc">
+
+𝗞𝗘𝗨𝗡𝗧𝗨𝗡𝗚𝗔𝗡:<br><br>
+
+#DAPET AKSES WEB JASTEB<br>
+#BISA JUALAN JASTEB/UNCHEK<br>
+#UNCEK SEPUASNYA<br>
+#RESS GACOR<br>
+#AUTO PANEN STOK FF/ML<br>
+#MENGHASILKAN (KALO NIAT)
+
+</div>
+
+<div class="price">
+<span class="old-price">Rp 100.000</span>
+<span class="discount-price">Rp 40.000</span>
+</div>
+
+<button class="btn-buy"
+onclick="openModal('ADMIN JASTEB/UNCHEK DISKON 40K','40.000')">
+Beli Sekarang
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="testimoni">
+
+<h2 class="section-title">Testimoni Pembeli</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-desc">
+"makasih kak amanah terus ya kak,bakal langganan di sini sih hehehe😁"
+</div>
+<div class="price">- Zakii</div>
+</div>
+
+<div class="card">
+<div class="card-desc">
+"Beli di sini amanah banget asli,walau mimin nya kadang slow respon sih🗿."
+</div>
+<div class="price">- Amelia</div>
+</div>
+
+<div class="card">
+<div class="card-desc">"amanah terus kak btw lain kali kasih bonus ya kak wkwk."
+</div>
+<div class="price">- bellaa🌸 </div>
+</div>
+
+<div class="card">
+<div class="card-desc">
+"gacor min aku kemarin beli yang 20K dapet sg meteor walau agak polosan tapi udah bagus sih😋"
+</div>
+<div class="price">- Chaila</div>
+</div>
+
+<div class="card">
+<div class="card-desc">
+" Admin nya asik banget asli di ajak besanda tetep asik jir gak kayak yang lain🗿."
+</div>
+<div class="price">- adell</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EMAIL MODAL -->
+<div id="emailModal" class="modal">
+  <div class="modal-content">
+    
+    <span class="close-btn" onclick="closeEmailModal()">×</span>
+    
+    <h3>Masukkan Email Anda</h3>
+    <p style="font-size:13px;color:#e9a8cf;margin-top:10px;line-height:1.5;">
+Pembeli diwajibkan mengisi alamat email yang valid dan aktif, karena proses pengiriman akun uncheck/jasteb dilakukan melalui email tersebut. Kesalahan dalam pengisian email menjadi tanggung jawab pembeli.
+</p>
+    
+<input type="email" id="userEmail" placeholder="Masukkan email aktif..."
+style="width:100%;padding:12px;border-radius:10px;border:1px solid #ff6fc7;background:#1f0d1b;color:white;outline:none;font-size:14px;">
+
+<!-- CHECKBOX (TAMBAH DI SINI) -->
+<div style="margin-top:12px;text-align:left;font-size:13px;color:#e9a8cf;">
+  <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">
+    
+    <input type="checkbox" id="agreeCheck">
+    
+    <span>
+      Saya telah mengisi email dengan benar dan siap menerima akun melalui email tersebut.
+    </span>
+    
+  </label>
+</div>
+
+<!-- TOMBOL (PASTIKAN INI ADA & PAKE ID) -->
+<button id="continueBtn" onclick="submitEmail()"
+style="width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#ff3ea5,#ff6fc7);color:white;font-weight:bold;font-size:15px;cursor:not-allowed;opacity:0.5;transition:0.3s;">
+Lanjutkan
+</button>
+    
+  </div>
+</div>
+
+<!-- QRIS MODAL -->
+<div id="qrisModal" class="modal">
+  <div class="modal-content">
+
+<span class="close-btn" onclick="closeModal()">×</span>
+
+<h3 id="modalTitle"></h3>
+
+<p>
+Scan QRIS All Payments untuk pembayaran
+</p>
+
+<div id="modalPrice"></div>
+
+<img src="iqr.png" class="qr-image">
+
+<p>
+Setelah transfer, kirim bukti ke WhatsApp Admin
+</p>
+
+<button class="modal-btn" onclick="sendWA()">
+Lanjut Isi Form Pembayaran
+</button>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="shopee-popup" id="orderPopup" style="display:none;">
+
+<div class="popup-icon">🛒</div>
+
+<div id="popupText"></div>
+
+</div>
+
+<section class="faq">
+
+<h2 class="section-title">FAQ</h2>
+
+<div class="search">
+<input type="text" id="search" placeholder="Cari pertanyaan...">
+</div>
+
+<div class="faq-container">
+
+<div class="faq-item">
+<div class="faq-question">
+Apa itu Jasteb / Uncheck?
+<div class="icon">+</div>
+</div>
+<div class="faq-answer">
+Jasteb/unchek adalah akun hasil P dan bersifat hoki hokian pada saat mendapatkan nya
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+APA FUNGSI ADMIN JASTEB/UNCHEK?
+<div class="icon">+</div>
+</div>
+<div class="faq-answer">
+Jika join admin jasteb maka kalian mendapatkan Semua akses web jasteb/uncek,bisa mendapatkan unchek unlimited dan kalian juga bisa bisa jualan jasteb/unchek seperti mimin
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+Berapa lama proses order?
+<div class="icon">+</div>
+</div>
+<div class="faq-answer">
+Biasanya hanya beberapa menit tergantung antrian dan kondisi server [PALING LAMA 2×24JAM]
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question">
+Apakah ada garansi?
+<div class="icon">+</div>
+</div>
+<div class="faq-answer">
+Kami informasikan juga bahwa sistem uncheck/jasteb ini bersifat gacha (acak), jadi semua tergantung hoki masing-masing ya kak.
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+  
+  const emailInput = document.getElementById("userEmail");
+const checkbox = document.getElementById("agreeCheck");
+const button = document.getElementById("continueBtn");
+
+function validateForm(){
+if(emailInput.value !== "" && checkbox.checked){
+button.disabled = false;
+button.style.opacity = "1";
+button.style.cursor = "pointer";
+}else{
+button.disabled = true;
+button.style.opacity = "0.5";
+button.style.cursor = "not-allowed";
+}
+}
+
+// ⬇️ PINDAHIN KE LUAR FUNCTION
+emailInput.addEventListener("input", validateForm);
+checkbox.addEventListener("change", validateForm);
+ 
+
+function submitEmail(){
+
+let email = document.getElementById("userEmail").value;
+let check = document.getElementById("agreeCheck").checked;
+
+// ❗ VALIDASI EMAIL (TARUH DI SINI)
+let valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!valid.test(email)){
+alert("Masukkan email yang valid!");
+return;
+}
+
+if(email === ""){
+alert("Masukkan email dulu!");
+return;
+}
+
+if(!check){
+alert("Centang dulu konfirmasi email!");
+return;
+}
+
+// lanjut proses
+document.getElementById("emailModal").style.display="none";
+
+document.getElementById("modalTitle").innerText = selectedPaket;
+document.getElementById("modalPrice").innerText = "Rp " + selectedHarga;
+document.getElementById("qrisModal").style.display = "flex";
+
+waText =
+"Halo admin Lenara.id\n\n"+
+"Saya sudah melakukan pembayaran dengan detail berikut:\n\n"+
+"📦 Paket: "+selectedPaket+"\n"+
+"💰 Harga: Rp "+selectedHarga+"\n"+
+"📧 Email: "+email+"\n\n"+
+"Saya lampirkan bukti pembayaran.\n"+
+"Mohon dicek dan diproses ya admin.\n\n"+
+"Terima kasih";
+
+}
+
+
+/* ===== SLIDER SUPER STABLE ===== */
+
+const slides = document.getElementById("slides")
+const slider = document.querySelector(".slider")
+const dots = document.querySelectorAll(".dot")
+
+let slideItems = document.querySelectorAll(".slide")
+let index = 1
+let startX = 0
+let currentX = 0
+let isDragging = false
+const gap = 14
+
+const firstClone = slideItems[0].cloneNode(true)
+const lastClone = slideItems[slideItems.length - 1].cloneNode(true)
+
+slides.appendChild(firstClone)
+slides.insertBefore(lastClone, slideItems[0])
+
+slideItems = document.querySelectorAll(".slide")
+
+function updateSlider(animate = true){
+
+if(animate){
+slides.style.transition = ".45s"
+}else{
+slides.style.transition = "none"
+}
+
+slides.style.transform =
+`translateX(calc(-${index} * (100% + ${gap}px)))`
+
+let realIndex = index - 1
+
+if(realIndex < 0) realIndex = dots.length - 1
+if(realIndex >= dots.length) realIndex = 0
+
+dots.forEach(d => d.classList.remove("active"))
+dots[realIndex].classList.add("active")
+
+}
+
+updateSlider(false)
+
+function nextSlide(){
+index++
+updateSlider()
+}
+
+function prevSlide(){
+index--
+updateSlider()
+}
+
+slides.addEventListener("transitionend",()=>{
+
+if(index === slideItems.length - 1){
+index = 1
+updateSlider(false)
+}
+
+if(index === 0){
+index = slideItems.length - 2
+updateSlider(false)
+}
+
+})
+
+let autoSlide = setInterval(nextSlide,4000)
+
+slider.addEventListener("touchstart",(e)=>{
+
+clearInterval(autoSlide)
+
+isDragging = true
+startX = e.touches[0].clientX
+currentX = startX
+
+})
+
+slider.addEventListener("touchmove",(e)=>{
+
+if(!isDragging) return
+
+currentX = e.touches[0].clientX
+let diff = currentX - startX
+
+slides.style.transition="none"
+
+slides.style.transform =
+`translateX(calc(-${index} * (100% + ${gap}px) + ${diff}px))`
+
+})
+
+slider.addEventListener("touchend",()=>{
+
+isDragging = false
+
+let diff = currentX - startX
+
+if(Math.abs(diff) > 60){
+
+if(diff < 0){
+nextSlide()
+}else{
+prevSlide()
+}
+
+}else{
+updateSlider()
+}
+
+autoSlide = setInterval(nextSlide,4000)
+
+})
+
+/* ===== MODAL ===== */
+
+let waText = "";
+let selectedPaket = "";
+let selectedHarga = "";
+
+function openModal(paket,harga){
+
+selectedPaket = paket;
+selectedHarga = harga;
+
+// buka email dulu
+document.getElementById("emailModal").style.display = "flex";
+
+}
+
+function closeEmailModal(){
+document.getElementById("emailModal").style.display="none";
+}
+
+
+
+function closeModal(){
+document.getElementById("qrisModal").style.display="none";
+}
+
+function sendWA(){
+
+const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSeBvjlj56HWoIjATeR19LY8wH22vPdGuX_4xNLfci11ChyY0w/viewform";
+
+window.open(formURL, "_blank");
+
+}
+
+/* ===== FAQ ===== */
+
+const faqItems=document.querySelectorAll(".faq-item")
+
+faqItems.forEach(item=>{
+
+item.querySelector(".faq-question").onclick=()=>{
+
+faqItems.forEach(i=>{
+if(i!==item){
+i.classList.remove("active")
+}
+})
+
+item.classList.toggle("active")
+
+}
+
+})
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase()
+let items=document.querySelectorAll(".faq-item")
+
+items.forEach(item=>{
+
+let text=item.innerText.toLowerCase()
+
+if(text.indexOf(value)>-1){
+item.style.display=""
+}else{
+item.style.display="none"
+}
+
+})
+
+})
+
+/* ===== PARTICLES BACKGROUND ===== */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+class Particle{
+constructor(){
+this.x = Math.random()*canvas.width;
+this.y = Math.random()*canvas.height;
+this.size = Math.random()*2+1;
+this.speedX = (Math.random()-0.5)*0.6;
+this.speedY = (Math.random()-0.5)*0.6;
+}
+
+update(){
+this.x += this.speedX;
+this.y += this.speedY;
+
+if(this.x > canvas.width) this.x = 0;
+if(this.x < 0) this.x = canvas.width;
+if(this.y > canvas.height) this.y = 0;
+if(this.y < 0) this.y = canvas.height;
+}
+
+draw(){
+ctx.fillStyle = "#ff6fc7";
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function initParticles(){
+particlesArray = [];
+for(let i=0;i<90;i++){
+particlesArray.push(new Particle());
+}
+}
+
+function animateParticles(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particlesArray.forEach(p=>{
+p.update();
+p.draw();
+});
+
+requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+
+window.addEventListener("resize",()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+initParticles();
+});
+
+window.onload = function(){
+
+
+}
+
+
+</script>
+<footer>
+
+<p>
+© 2026 Lenara.id. All Rights Reserved.
+</p>
+
+<p>
+Hubungi: @Lenara.id
+</p>
+
+</footer>
+
+</body>
+</html>
